@@ -122,7 +122,10 @@ class _TopBar extends ConsumerWidget {
             ),
             child: Row(
               children: [
-                BrandLogo(onTap: () => context.go('/')),
+                BrandLogo(
+                  height: context.isMobile ? 24 : 30,
+                  onTap: () => context.go('/'),
+                ),
                 if (showFullNav) ...[
                   const SizedBox(width: 36),
                   for (final item in _navItems)
@@ -130,7 +133,7 @@ class _TopBar extends ConsumerWidget {
                   const Spacer(),
                   const _PhoneCta(),
                 ] else
-                  const Spacer(),
+                  const Expanded(child: _AgentHeaderText()),
                 const SizedBox(width: 8),
                 if (!showFullNav) ...[
                   const AgentTalkPill(agent: danielMabulo, compact: true),
@@ -197,6 +200,38 @@ class _NavLink extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Apenas o texto “FALE COM O AGENTE MABULO” no cabeçalho estreito
+/// (sem caixa), entre o logótipo e o avatar quadrado. Tocar abre o WhatsApp.
+class _AgentHeaderText extends StatelessWidget {
+  const _AgentHeaderText();
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: InkWell(
+        onTap: () => launchUrl(Uri.parse(danielMabulo.whatsappLink)),
+        borderRadius: BorderRadius.circular(8),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 4, 6, 4),
+          child: Text(
+            'Fale com o Agente Mabulo'.toUpperCase(),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              color: AppColors.ink,
+              fontSize: 10.5,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 0.7,
+              height: 1.3,
+            ),
+          ),
         ),
       ),
     );

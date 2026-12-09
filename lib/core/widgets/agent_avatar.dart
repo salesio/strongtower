@@ -32,7 +32,7 @@ class AgentAvatar extends StatelessWidget {
         color: AppColors.primarySoft,
         borderRadius: BorderRadius.circular(radius + 2),
         border: showBorder
-            ? Border.all(color: AppColors.primary, width: 2)
+            ? Border.all(color: AppColors.primary, width: 1.25)
             : null,
       ),
       child: ClipRRect(
