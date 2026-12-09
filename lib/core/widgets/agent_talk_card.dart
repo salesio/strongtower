@@ -52,7 +52,7 @@ class AgentTalkCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '${agent.role} · resposta rápida no WhatsApp',
+                      '${agent.role} · WhatsApp',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
