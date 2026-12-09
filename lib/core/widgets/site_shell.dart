@@ -123,7 +123,11 @@ class _TopBar extends ConsumerWidget {
             child: Row(
               children: [
                 BrandLogo(
-                  height: context.isMobile ? 24 : 30,
+                  height: context.screenWidth < 420
+                      ? 20
+                      : context.isMobile
+                      ? 24
+                      : 30,
                   onTap: () => context.go('/'),
                 ),
                 if (showFullNav) ...[
@@ -220,17 +224,22 @@ class _AgentHeaderText extends StatelessWidget {
         borderRadius: BorderRadius.circular(8),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(12, 4, 6, 4),
-          child: Text(
-            'Fale com o Agente Mabulo'.toUpperCase(),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              color: AppColors.ink,
-              fontSize: 10.5,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.7,
-              height: 1.3,
-            ),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final small = constraints.maxWidth < 100;
+              return Text(
+                'Fale com o Agente Mabulo'.toUpperCase(),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: AppColors.ink,
+                  fontSize: small ? 9 : 10.5,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: small ? 0.3 : 0.7,
+                  height: 1.3,
+                ),
+              );
+            },
           ),
         ),
       ),
