@@ -226,16 +226,18 @@ class _AgentHeaderText extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(12, 4, 6, 4),
           child: LayoutBuilder(
             builder: (context, constraints) {
-              final small = constraints.maxWidth < 100;
+              final w = constraints.maxWidth;
+              // Abaixo de ~70px úteis, três linhas curtas em vez de truncar.
+              final threeLines = w < 70;
               return Text(
                 'Fale com o Agente Mabulo'.toUpperCase(),
-                maxLines: 2,
+                maxLines: threeLines ? 3 : 2,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: AppColors.ink,
-                  fontSize: small ? 9 : 10.5,
+                  fontSize: threeLines ? 9.5 : (w < 105 ? 9 : 10.5),
                   fontWeight: FontWeight.w800,
-                  letterSpacing: small ? 0.3 : 0.7,
+                  letterSpacing: threeLines ? 0.4 : 0.3,
                   height: 1.3,
                 ),
               );
