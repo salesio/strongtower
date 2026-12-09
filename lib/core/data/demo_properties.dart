@@ -9,8 +9,7 @@ const Agent danielMabulo = Agent(
   role: 'Consultor Sénior',
   phone: '+258 87 872 0015',
   email: 'comercial@strongtower.obiuba.com',
-  photoUrl:
-      'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80',
+  photoUrl: 'assets/images/agents/daniel-mabulo-avatar.jpg',
 );
 
 const Agent anaSitoe = Agent(

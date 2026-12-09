@@ -39,7 +39,8 @@ class AgentAvatar extends StatelessWidget {
         borderRadius: BorderRadius.circular(radius),
         child: (photoUrl == null || photoUrl.isEmpty)
             ? _initials()
-            : CachedNetworkImage(
+            : photoUrl.startsWith('http')
+            ? CachedNetworkImage(
                 imageUrl: photoUrl,
                 fit: BoxFit.cover,
                 width: size,
@@ -47,6 +48,13 @@ class AgentAvatar extends StatelessWidget {
                 fadeInDuration: const Duration(milliseconds: 200),
                 placeholder: (context, url) => _initials(),
                 errorWidget: (context, url, error) => _initials(),
+              )
+            : Image.asset(
+                photoUrl,
+                fit: BoxFit.cover,
+                width: size,
+                height: size,
+                errorBuilder: (context, error, stackTrace) => _initials(),
               ),
       ),
     );
