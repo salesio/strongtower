@@ -227,8 +227,8 @@ class _AgentHeaderText extends StatelessWidget {
           child: LayoutBuilder(
             builder: (context, constraints) {
               final w = constraints.maxWidth;
-              // Abaixo de ~70px úteis, três linhas curtas em vez de truncar.
-              final threeLines = w < 70;
+              // Abaixo de ~95px úteis, três linhas curtas em vez de truncar.
+              final threeLines = w < 95;
               return Text(
                 'Fale com o Agente Mabulo'.toUpperCase(),
                 maxLines: threeLines ? 3 : 2,
