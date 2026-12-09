@@ -20,6 +20,7 @@ flutter analyze          # deve terminar sem issues
 flutter test             # testes de formatação e filtros
 flutter run -d chrome
 flutter build web --release
+powershell -ExecutionPolicy Bypass -File tool/deploy_web.ps1  # publica em salesio.github.io/strongtower via branch gh-pages
 ```
 
 ## Convenções

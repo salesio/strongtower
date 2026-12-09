@@ -69,6 +69,24 @@ flutter build web --release
 
 O resultado fica em `build/web` (pode ser servido com qualquer servidor estático).
 
+## Publicar no GitHub Pages
+
+O repositório é público e o site é publicado a partir da branch `gh-pages`:
+
+- **Online:** https://salesio.github.io/strongtower/
+- **Código:** https://github.com/salesio/strongtower (`main`)
+
+Como a conta GitHub tem o Actions desativado, o deploy é manual a partir desta
+máquina (o script recompila com `--base-href /strongtower/` e força-push de
+`build/web` para a branch `gh-pages`):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tool/deploy_web.ps1
+```
+
+Aguarde 1–2 minutos após o push para o Pages servir a nova versão. Faça push
+para `main` separadamente para guardar o código-fonte.
+
 ## Qualidade
 
 ```bash
