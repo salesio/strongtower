@@ -8,6 +8,7 @@ import '../../core/state/favorites_provider.dart';
 import '../../core/state/filters_provider.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/responsive.dart';
+import '../../core/widgets/agent_avatar.dart';
 import '../../core/widgets/app_network_image.dart';
 import '../../core/widgets/property_grid.dart';
 import '../../core/widgets/property_map.dart';
@@ -215,10 +216,7 @@ class _Header extends StatelessWidget {
             ),
             if (property.featured) ...[
               const SizedBox(width: 8),
-              const _Badge(
-                label: 'Destaque',
-                background: AppColors.primary,
-              ),
+              const _Badge(label: 'Destaque', background: AppColors.primary),
             ],
           ],
         ),
@@ -300,7 +298,7 @@ class _Header extends StatelessWidget {
                       fontSize: 12,
                     ),
                   ),
-              ],
+                ],
               ),
             ],
           ],
@@ -573,8 +571,7 @@ class _SpecsRow extends StatelessWidget {
           spacing: spacing,
           runSpacing: spacing,
           children: [
-            for (final item in items)
-              SizedBox(width: width, child: item),
+            for (final item in items) SizedBox(width: width, child: item),
           ],
         );
       },
@@ -619,10 +616,7 @@ class _SpecTile extends StatelessWidget {
               ),
               Text(
                 label,
-                style: const TextStyle(
-                  color: AppColors.muted,
-                  fontSize: 10.5,
-                ),
+                style: const TextStyle(color: AppColors.muted, fontSize: 10.5),
               ),
             ],
           ),
@@ -811,18 +805,7 @@ class _Sidebar extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  CircleAvatar(
-                    radius: 25,
-                    backgroundColor: AppColors.primarySoft,
-                    child: Text(
-                      property.agent.initials,
-                      style: const TextStyle(
-                        color: AppColors.primaryDark,
-                        fontWeight: FontWeight.w800,
-                        fontSize: 15,
-                      ),
-                    ),
-                  ),
+                  AgentAvatar(agent: property.agent, size: 52, radius: 14),
                   const SizedBox(width: 14),
                   Expanded(
                     child: Column(

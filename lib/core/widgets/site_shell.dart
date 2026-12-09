@@ -5,10 +5,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../data/demo_properties.dart';
 import '../data/site_content.dart';
 import '../state/favorites_provider.dart';
 import '../theme/app_colors.dart';
 import '../utils/responsive.dart';
+import 'agent_talk_card.dart';
 import 'brand_logo.dart';
 import 'site_footer.dart';
 
@@ -51,19 +53,15 @@ class _SiteShellState extends State<SiteShell> {
               behavior: const _AppScrollBehavior(),
               child: SingleChildScrollView(
                 controller: _scrollController,
-                child: Column(
-                  children: [
-                    widget.child,
-                    const SiteFooter(),
-                  ],
-                ),
+                child: Column(children: [widget.child, const SiteFooter()]),
               ),
             ),
           ),
         ],
       ),
-      bottomNavigationBar:
-          context.isMobile ? _BottomNav(path: widget.path) : null,
+      bottomNavigationBar: context.isMobile
+          ? _BottomNav(path: widget.path)
+          : null,
     );
   }
 }
@@ -73,11 +71,11 @@ class _AppScrollBehavior extends MaterialScrollBehavior {
 
   @override
   Set<PointerDeviceKind> get dragDevices => const {
-        PointerDeviceKind.touch,
-        PointerDeviceKind.mouse,
-        PointerDeviceKind.trackpad,
-        PointerDeviceKind.stylus,
-      };
+    PointerDeviceKind.touch,
+    PointerDeviceKind.mouse,
+    PointerDeviceKind.trackpad,
+    PointerDeviceKind.stylus,
+  };
 }
 
 class _NavItem {
@@ -106,7 +104,7 @@ class _TopBar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final showFullNav = context.screenWidth >= 1100;
+    final showFullNav = context.screenWidth >= 1180;
     final favorites = ref.watch(favoritesProvider);
 
     return Container(
@@ -134,17 +132,17 @@ class _TopBar extends ConsumerWidget {
                 ] else
                   const Spacer(),
                 const SizedBox(width: 8),
+                if (!showFullNav) ...[
+                  const AgentTalkPill(agent: danielMabulo, compact: true),
+                  const SizedBox(width: 4),
+                ],
                 _FavoritesButton(
                   count: favorites.length,
                   onTap: () => context.go('/favoritos'),
                 ),
                 if (showFullNav) ...[
                   const SizedBox(width: 12),
-                  FilledButton.icon(
-                    onPressed: () => context.go('/contacto'),
-                    icon: const Icon(Icons.phone_in_talk_outlined, size: 18),
-                    label: const Text('Falar com Consultor'),
-                  ),
+                  const AgentTalkPill(agent: danielMabulo),
                 ] else ...[
                   const SizedBox(width: 2),
                   IconButton(
@@ -256,11 +254,7 @@ class _FavoritesButton extends StatelessWidget {
           child: Stack(
             clipBehavior: Clip.none,
             children: [
-              const Icon(
-                Icons.favorite_border,
-                size: 22,
-                color: AppColors.ink,
-              ),
+              const Icon(Icons.favorite_border, size: 22, color: AppColors.ink),
               if (count > 0)
                 Positioned(
                   top: -6,

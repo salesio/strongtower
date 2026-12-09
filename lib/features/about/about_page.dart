@@ -7,6 +7,7 @@ import '../../core/data/site_content.dart';
 import '../../core/models/agent.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/responsive.dart';
+import '../../core/widgets/agent_avatar.dart';
 import '../../core/widgets/app_network_image.dart';
 import '../../core/widgets/page_banner.dart';
 import '../../core/widgets/section_header.dart';
@@ -156,10 +157,7 @@ class _StorySection extends StatelessWidget {
                     ),
                     Text(
                       'de experiência',
-                      style: TextStyle(
-                        color: AppColors.muted,
-                        fontSize: 11.5,
-                      ),
+                      style: TextStyle(color: AppColors.muted, fontSize: 11.5),
                     ),
                   ],
                 ),
@@ -277,11 +275,11 @@ class _ValuesSection extends StatelessWidget {
                   final columns = constraints.maxWidth >= 1000
                       ? 4
                       : constraints.maxWidth >= 640
-                          ? 2
-                          : 1;
+                      ? 2
+                      : 1;
                   const spacing = 20.0;
-                  final width = (constraints.maxWidth -
-                          spacing * (columns - 1)) /
+                  final width =
+                      (constraints.maxWidth - spacing * (columns - 1)) /
                       columns;
                   return Wrap(
                     spacing: spacing,
@@ -383,8 +381,8 @@ class _TeamSection extends StatelessWidget {
                 builder: (context, constraints) {
                   final columns = constraints.maxWidth >= 900 ? 3 : 1;
                   const spacing = 20.0;
-                  final width = (constraints.maxWidth -
-                          spacing * (columns - 1)) /
+                  final width =
+                      (constraints.maxWidth - spacing * (columns - 1)) /
                       columns;
                   return Wrap(
                     spacing: spacing,
@@ -423,18 +421,7 @@ class _AgentCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          CircleAvatar(
-            radius: 34,
-            backgroundColor: AppColors.primarySoft,
-            child: Text(
-              agent.initials,
-              style: const TextStyle(
-                color: AppColors.primaryDark,
-                fontSize: 20,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-          ),
+          AgentAvatar(agent: agent, size: 70, radius: 18),
           const SizedBox(height: 14),
           Text(
             agent.name,
@@ -447,10 +434,7 @@ class _AgentCard extends StatelessWidget {
           const SizedBox(height: 3),
           Text(
             agent.role,
-            style: const TextStyle(
-              color: AppColors.muted,
-              fontSize: 12.5,
-            ),
+            style: const TextStyle(color: AppColors.muted, fontSize: 12.5),
           ),
           const SizedBox(height: 14),
           Row(

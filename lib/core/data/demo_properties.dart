@@ -9,6 +9,8 @@ const Agent danielMabulo = Agent(
   role: 'Consultor Sénior',
   phone: '+258 87 872 0015',
   email: 'comercial@strongtower.obiuba.com',
+  photoUrl:
+      'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80',
 );
 
 const Agent anaSitoe = Agent(
@@ -16,6 +18,8 @@ const Agent anaSitoe = Agent(
   role: 'Gestora de Imóveis',
   phone: '+258 84 320 7741',
   email: 'ana.sitoe@strongtower.obiuba.com',
+  photoUrl:
+      'https://images.unsplash.com/photo-1573496359142-b8d800100d65?auto=format&fit=crop&w=400&q=80',
 );
 
 const Agent carlosNhaca = Agent(
@@ -23,6 +27,8 @@ const Agent carlosNhaca = Agent(
   role: 'Consultor Comercial',
   phone: '+258 82 611 9034',
   email: 'carlos.nhaca@strongtower.obiuba.com',
+  photoUrl:
+      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80',
 );
 
 final List<Property> demoProperties = [
@@ -233,10 +239,7 @@ final List<Property> demoProperties = [
       'Elevador',
       'Ginásio',
     ],
-    images: [
-      img('1560185127-6ed189bf02f4'),
-      img('1554995207-c18c203602cb'),
-    ],
+    images: [img('1560185127-6ed189bf02f4'), img('1554995207-c18c203602cb')],
     agent: danielMabulo,
     lat: -25.9334,
     lng: 32.6188,
@@ -256,11 +259,7 @@ final List<Property> demoProperties = [
     bathrooms: 1,
     parking: 0,
     areaM2: 140,
-    amenities: const [
-      'Vitrine',
-      'Ar Condicionado',
-      'Segurança 24 Horas',
-    ],
+    amenities: const ['Vitrine', 'Ar Condicionado', 'Segurança 24 Horas'],
     images: [
       img('1586023492125-27b2c045efd7'),
       img('1484154218962-a197022b5858'),
@@ -316,12 +315,7 @@ final List<Property> demoProperties = [
     bathrooms: 2,
     parking: 2,
     areaM2: 220,
-    amenities: const [
-      'Quintal',
-      'Garagem',
-      'Tanque de Água',
-      'Churrasqueira',
-    ],
+    amenities: const ['Quintal', 'Garagem', 'Tanque de Água', 'Churrasqueira'],
     images: [
       img('1600047509782-20d39509f26d'),
       img('1600585152915-d208bec867a1'),
@@ -351,10 +345,7 @@ final List<Property> demoProperties = [
       'Gerador',
       'Escritório',
     ],
-    images: [
-      img('1560518883-ce09059eeffa'),
-      img('1502672260266-1c1ef2d93688'),
-    ],
+    images: [img('1560518883-ce09059eeffa'), img('1502672260266-1c1ef2d93688')],
     agent: danielMabulo,
     lat: -25.9256,
     lng: 32.4778,
@@ -374,12 +365,7 @@ final List<Property> demoProperties = [
     bathrooms: 2,
     parking: 1,
     areaM2: 95,
-    amenities: const [
-      'Mobiliado',
-      'Ar Condicionado',
-      'Elevador',
-      'Varanda',
-    ],
+    amenities: const ['Mobiliado', 'Ar Condicionado', 'Elevador', 'Varanda'],
     images: [
       img('1522708323590-d24dbb6b0267'),
       img('1600566753190-17f0baa2a6c3'),

@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/data/demo_properties.dart';
 import '../../core/data/site_content.dart';
 import '../../core/models/property.dart';
 import '../../core/state/filters_provider.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/responsive.dart';
+import '../../core/widgets/agent_talk_card.dart';
 import '../../core/widgets/app_network_image.dart';
 import '../../core/widgets/property_grid.dart';
 import '../../core/widgets/section_header.dart';
@@ -105,6 +107,14 @@ class _Hero extends StatelessWidget {
                     ),
                     const SizedBox(height: 28),
                     const HeroSearchCard(),
+                    const SizedBox(height: 16),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 440),
+                        child: const AgentTalkCard(agent: danielMabulo),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -301,10 +311,7 @@ class _CategoryChip extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 7,
-                  vertical: 2,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                 decoration: BoxDecoration(
                   color: AppColors.canvas,
                   borderRadius: BorderRadius.circular(20),
@@ -380,8 +387,8 @@ class _NeighborhoodsSection extends ConsumerWidget {
               final columns = constraints.maxWidth >= 1000
                   ? 3
                   : constraints.maxWidth >= 640
-                      ? 2
-                      : 1;
+                  ? 2
+                  : 1;
               const spacing = 20.0;
               final width =
                   (constraints.maxWidth - spacing * (columns - 1)) / columns;
@@ -522,8 +529,8 @@ class _WhySection extends StatelessWidget {
               final columns = constraints.maxWidth >= 1000
                   ? 4
                   : constraints.maxWidth >= 640
-                      ? 2
-                      : 1;
+                  ? 2
+                  : 1;
               const spacing = 20.0;
               final width =
                   (constraints.maxWidth - spacing * (columns - 1)) / columns;
@@ -615,8 +622,8 @@ class _TestimonialsSection extends StatelessWidget {
               final columns = constraints.maxWidth >= 1000
                   ? 3
                   : constraints.maxWidth >= 640
-                      ? 2
-                      : 1;
+                  ? 2
+                  : 1;
               const spacing = 20.0;
               final width =
                   (constraints.maxWidth - spacing * (columns - 1)) / columns;
@@ -779,8 +786,10 @@ class _CtaSection extends StatelessWidget {
                       children: [
                         FilledButton.icon(
                           onPressed: () => context.go('/contacto'),
-                          icon: const Icon(Icons.phone_in_talk_outlined,
-                              size: 18),
+                          icon: const Icon(
+                            Icons.phone_in_talk_outlined,
+                            size: 18,
+                          ),
                           label: const Text('Falar com um consultor'),
                         ),
                         OutlinedButton(

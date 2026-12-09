@@ -4,12 +4,14 @@ class Agent {
     required this.role,
     required this.phone,
     required this.email,
+    this.photoUrl,
   });
 
   final String name;
   final String role;
   final String phone;
   final String email;
+  final String? photoUrl;
 
   String get initials {
     final parts = name.trim().split(RegExp(r'\s+'));
