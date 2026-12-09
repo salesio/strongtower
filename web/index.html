@@ -74,6 +74,65 @@
 
   <link rel="manifest" href="manifest.json">
 
+  <!-- Ecrã de carregamento inicial: logótipo a pulsar enquanto o Flutter arranca.
+       É removido no evento `flutter-first-frame` (ver script no fim do body). -->
+  <style>
+    #st-loader {
+      position: fixed;
+      inset: 0;
+      background: #F8F6F2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      z-index: 9999;
+      transition: opacity .35s ease;
+    }
+    #st-loader.st-hidden { opacity: 0; pointer-events: none; }
+    .st-logo-card {
+      background: #FFFFFF;
+      border: 1px solid #E8E3DA;
+      border-radius: 14px;
+      padding: 16px 24px;
+      box-shadow: 0 12px 32px rgba(30, 35, 33, .10);
+      animation: st-pulse 1.6s ease-in-out infinite;
+    }
+    .st-logo-card img { height: 46px; width: auto; display: block; }
+    @keyframes st-pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.06); opacity: .72; }
+    }
+    .st-bar {
+      width: 154px;
+      height: 3px;
+      border-radius: 3px;
+      background: #E8E3DA;
+      overflow: hidden;
+    }
+    .st-bar span {
+      display: block;
+      height: 100%;
+      width: 40%;
+      background: #C6862B;
+      border-radius: 3px;
+      animation: st-slide 1.2s ease-in-out infinite;
+    }
+    @keyframes st-slide {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(400%); }
+    }
+    .st-caption {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15px;
+      letter-spacing: .14em;
+      color: #1E2321;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .st-logo-card, .st-bar span { animation: none; }
+    }
+  </style>
+
   <!-- Dados estruturados (Google) -->
   <script type="application/ld+json">
   {
@@ -101,6 +160,15 @@
   </script>
 </head>
 <body>
+  <!-- Loading inicial (pulsar) — removido após o primeiro frame do Flutter -->
+  <div id="st-loader" role="status" aria-label="A carregar a Strong Tower Real Estate">
+    <div class="st-logo-card">
+      <img src="logo.png" alt="Strong Tower Real Estate">
+    </div>
+    <div class="st-bar"><span></span></div>
+    <div class="st-caption">STRONG TOWER</div>
+  </div>
+
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
@@ -110,5 +178,18 @@
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
   <script src="flutter_bootstrap.js" async></script>
+  <script>
+    (function () {
+      function hideLoader() {
+        var el = document.getElementById('st-loader');
+        if (!el) return;
+        el.classList.add('st-hidden');
+        setTimeout(function () { el.remove(); }, 400);
+      }
+      window.addEventListener('flutter-first-frame', hideLoader);
+      // Rede de segurança: nunca deixar o loader preso no ecrã.
+      setTimeout(hideLoader, 30000);
+    })();
+  </script>
 </body>
 </html>
