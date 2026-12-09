@@ -95,10 +95,19 @@
       border: 1px solid #E8E3DA;
       border-radius: 14px;
       padding: 16px 24px;
+      width: 212px;
+      box-sizing: border-box;
+      display: flex;
+      justify-content: center;
       box-shadow: 0 12px 32px rgba(30, 35, 33, .10);
       animation: st-pulse 1.6s ease-in-out infinite;
     }
-    .st-logo-card img { height: 46px; width: auto; display: block; }
+    .st-logo-card img {
+      width: 150px;
+      height: 40px;
+      object-fit: contain;
+      display: block;
+    }
     @keyframes st-pulse {
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.06); opacity: .72; }
