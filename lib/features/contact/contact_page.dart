@@ -36,6 +36,7 @@ class _ContactPageState extends State<ContactPage> {
 
     showDialog<void>(
       context: context,
+      useRootNavigator: true,
       builder: (dialogContext) => AlertDialog(
         title: const Text('Mensagem enviada'),
         content: const Text(

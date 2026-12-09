@@ -978,6 +978,7 @@ class _NotFound extends StatelessWidget {
 Future<void> _showVisitDialog(BuildContext context, Property property) {
   return showDialog<void>(
     context: context,
+    useRootNavigator: true,
     builder: (dialogContext) {
       return AlertDialog(
         title: const Text('Agendar visita'),

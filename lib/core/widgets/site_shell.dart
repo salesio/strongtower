@@ -362,6 +362,7 @@ void _openMenu(BuildContext context) {
     backgroundColor: AppColors.surface,
     showDragHandle: true,
     isScrollControlled: true,
+    useRootNavigator: true,
     builder: (sheetContext) {
       return SafeArea(
         child: Padding(

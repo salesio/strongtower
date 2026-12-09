@@ -45,23 +45,20 @@ class _PropertiesPageState extends ConsumerState<PropertiesPage> {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
+      useRootNavigator: true,
       backgroundColor: AppColors.surface,
       showDragHandle: true,
       builder: (sheetContext) {
-        return DraggableScrollableSheet(
-          expand: false,
-          initialChildSize: 0.86,
-          maxChildSize: 0.96,
-          builder: (context, controller) {
-            return SingleChildScrollView(
-              controller: controller,
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-              child: FiltersPanel(
-                showApply: true,
-                onDone: () => Navigator.of(sheetContext).pop(),
-              ),
-            );
-          },
+        return SizedBox(
+          height: MediaQuery.sizeOf(sheetContext).height * 0.92,
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+            child: FiltersPanel(
+              showApply: true,
+              onDone: () => Navigator.of(sheetContext).pop(),
+            ),
+          ),
         );
       },
     );
