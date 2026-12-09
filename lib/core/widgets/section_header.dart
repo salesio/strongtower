@@ -22,69 +22,82 @@ class SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textAlign = center ? TextAlign.center : TextAlign.start;
-    final alignment = center ? CrossAxisAlignment.center : CrossAxisAlignment.start;
+    final alignment =
+        center ? CrossAxisAlignment.center : CrossAxisAlignment.start;
 
-    final heading = Column(
-      crossAxisAlignment: alignment,
-      children: [
-        if (eyebrow != null) ...[
-          Text(
-            eyebrow!.toUpperCase(),
-            textAlign: textAlign,
-            style: const TextStyle(
-              color: AppColors.primaryDark,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 2.2,
-              fontSize: 12,
-            ),
-          ),
-          const SizedBox(height: 12),
-        ],
-        Text(
-          title,
-          textAlign: textAlign,
-          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                fontSize: context.isMobile ? 28 : 38,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Em ecrãs estreitos (telemóvel/tablet ou janela dividida) o botão
+        // da direita espremia o título/subtítulo para uma coluna estreita.
+        // A partir de ~760px de largura útil, empilhamos por baixo.
+        final stackTrailing = center || constraints.maxWidth < 760;
+
+        final heading = Column(
+          crossAxisAlignment: alignment,
+          children: [
+            if (eyebrow != null) ...[
+              Text(
+                eyebrow!.toUpperCase(),
+                textAlign: textAlign,
+                style: const TextStyle(
+                  color: AppColors.primaryDark,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 2.2,
+                  fontSize: 12,
+                ),
               ),
-        ),
-        if (subtitle != null) ...[
-          const SizedBox(height: 12),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 640),
-            child: Text(
-              subtitle!,
+              const SizedBox(height: 12),
+            ],
+            Text(
+              title,
               textAlign: textAlign,
-              style: const TextStyle(
-                color: AppColors.muted,
-                fontSize: 16,
-                height: 1.6,
-              ),
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                    fontSize: context.isMobile ? 28 : 38,
+                  ),
             ),
-          ),
-        ],
-      ],
-    );
-
-    if (trailing == null || center) {
-      return Column(
-        crossAxisAlignment: alignment,
-        children: [
-          heading,
-          if (trailing != null) ...[
-            const SizedBox(height: 18),
-            trailing!,
+            if (subtitle != null) ...[
+              const SizedBox(height: 12),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 640),
+                child: Text(
+                  subtitle!,
+                  textAlign: textAlign,
+                  style: TextStyle(
+                    color: AppColors.muted,
+                    fontSize: context.isMobile ? 15 : 16,
+                    height: 1.6,
+                  ),
+                ),
+              ),
+            ],
           ],
-        ],
-      );
-    }
+        );
 
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: [
-        Expanded(child: heading),
-        const SizedBox(width: 24),
-        trailing!,
-      ],
+        if (trailing == null || stackTrailing) {
+          return Column(
+            crossAxisAlignment: alignment,
+            children: [
+              heading,
+              if (trailing != null) ...[
+                const SizedBox(height: 14),
+                trailing!,
+              ],
+            ],
+          );
+        }
+
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Expanded(child: heading),
+            const SizedBox(width: 24),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 2),
+              child: trailing!,
+            ),
+          ],
+        );
+      },
     );
   }
 }

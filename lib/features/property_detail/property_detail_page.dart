@@ -113,9 +113,11 @@ class PropertyDetailPage extends ConsumerWidget {
                     SectionHeader(
                       eyebrow: 'Também pode gostar',
                       title: 'Imóveis semelhantes',
-                      trailing: TextButton(
+                      trailing: TextButton.icon(
                         onPressed: () => context.go('/propriedades'),
-                        child: const Text('Ver todas'),
+                        icon: const Icon(Icons.arrow_forward_rounded, size: 17),
+                        iconAlignment: IconAlignment.end,
+                        label: const Text('Ver todas'),
                       ),
                     ),
                     const SizedBox(height: 26),

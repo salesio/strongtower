@@ -343,9 +343,11 @@ class _FeaturedSection extends StatelessWidget {
             subtitle:
                 'Uma seleção de propriedades que combinam localização, '
                 'qualidade e potencial de valorização.',
-            trailing: TextButton(
+            trailing: TextButton.icon(
               onPressed: () => context.go('/propriedades'),
-              child: const Text('Ver todas as propriedades'),
+              icon: const Icon(Icons.arrow_forward_rounded, size: 17),
+              iconAlignment: IconAlignment.end,
+              label: const Text('Ver todas as propriedades'),
             ),
           ),
           const SizedBox(height: 34),
