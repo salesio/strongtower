@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/strongtower/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Strong Tower Real Estate | Imóveis em Maputo</title>
+  <meta name="description" content="Encontre apartamentos, moradias e espaços comerciais para compra e arrendamento em Maputo. A Strong Tower acompanha-o da primeira visita à escritura.">
+  <meta name="keywords" content="imóveis Maputo, arrendamento Maputo, compra de casa Moçambique, apartamentos Maputo, moradias, Strong Tower Real Estate">
+  <meta name="author" content="Strong Tower Real Estate">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1E2321">
+  <link rel="canonical" href="https://salesio.github.io/strongtower/">
+
+  <!-- Geografia (Maputo) -->
+  <meta name="geo.region" content="MZ-MPM">
+  <meta name="geo.placename" content="Maputo">
+  <meta name="geo.position" content="-25.9694;32.5887">
+  <meta name="ICBM" content="-25.9694, 32.5887">
+
+  <!--
+    Open Graph — preview ao partilhar no WhatsApp, Facebook, LinkedIn, etc.
+    NOTA: as URLs têm de ser absolutas. Ao mudar de domínio, actualizar
+    og:url / og:image / twitter:image / canonical em conjunto.
+    Se alterar o preview e o WhatsApp mostrar o antigo, acrescente uma
+    versão nova à imagem (ex.: og-image-2.jpg) e actualize as referências:
+    o WhatsApp guarda o preview em cache por URL.
+  -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Strong Tower Real Estate">
+  <meta property="og:locale" content="pt_MZ">
+  <meta property="og:title" content="Strong Tower Real Estate | Imóveis em Maputo">
+  <meta property="og:description" content="Apartamentos, moradias e espaços comerciais para compra e arrendamento em Maputo. Encontre o local perfeito para viver com a sua família.">
+  <meta property="og:url" content="https://salesio.github.io/strongtower/">
+  <meta property="og:image" content="https://salesio.github.io/strongtower/og-image.jpg">
+  <meta property="og:image:secure_url" content="https://salesio.github.io/strongtower/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Moradia moderna ao anoitecer — Strong Tower Real Estate, Maputo">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Strong Tower Real Estate | Imóveis em Maputo">
+  <meta name="twitter:description" content="Apartamentos, moradias e espaços comerciais para compra e arrendamento em Maputo. Encontre o local perfeito para viver com a sua família.">
+  <meta name="twitter:image" content="https://salesio.github.io/strongtower/og-image.jpg">
+  <meta name="twitter:image:alt" content="Moradia moderna ao anoitecer — Strong Tower Real Estate, Maputo">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Strong Tower">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Ecrã de carregamento inicial: logótipo a pulsar enquanto o Flutter arranca.
+       É removido no evento `flutter-first-frame` (ver script no fim do body). -->
+  <style>
+    #st-loader {
+      position: fixed;
+      inset: 0;
+      background: #F8F6F2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      z-index: 9999;
+      transition: opacity .35s ease;
+    }
+    #st-loader.st-hidden { opacity: 0; pointer-events: none; }
+    .st-logo-card {
+      background: #FFFFFF;
+      border: 1px solid #E8E3DA;
+      border-radius: 14px;
+      padding: 16px 24px;
+      width: 212px;
+      box-sizing: border-box;
+      display: flex;
+      justify-content: center;
+      box-shadow: 0 12px 32px rgba(30, 35, 33, .10);
+      animation: st-pulse 1.6s ease-in-out infinite;
+    }
+    .st-logo-card img {
+      width: 150px;
+      height: 40px;
+      object-fit: contain;
+      display: block;
+    }
+    @keyframes st-pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.06); opacity: .72; }
+    }
+    .st-bar {
+      width: 154px;
+      height: 3px;
+      border-radius: 3px;
+      background: #E8E3DA;
+      overflow: hidden;
+    }
+    .st-bar span {
+      display: block;
+      height: 100%;
+      width: 40%;
+      background: #C6862B;
+      border-radius: 3px;
+      animation: st-slide 1.2s ease-in-out infinite;
+    }
+    @keyframes st-slide {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(400%); }
+    }
+    .st-caption {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15px;
+      letter-spacing: .14em;
+      color: #1E2321;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .st-logo-card, .st-bar span { animation: none; }
+    }
+  </style>
+
+  <!-- Dados estruturados (Google) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "RealEstateAgent",
+    "name": "Strong Tower Real Estate",
+    "url": "https://salesio.github.io/strongtower/",
+    "image": "https://salesio.github.io/strongtower/og-image.jpg",
+    "telephone": "+258 87 872 0015",
+    "email": "comercial@strongtower.obiuba.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Bairro Polana Cimento",
+      "addressLocality": "Maputo",
+      "addressCountry": "MZ"
+    },
+    "areaServed": ["Maputo", "Matola"],
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "16:00"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Loading inicial (pulsar) — removido após o primeiro frame do Flutter -->
+  <div id="st-loader" role="status" aria-label="A carregar a Strong Tower Real Estate">
+    <div class="st-logo-card">
+      <img src="logo.png" alt="Strong Tower Real Estate">
+    </div>
+    <div class="st-bar"><span></span></div>
+    <div class="st-caption">STRONG TOWER</div>
+  </div>
+
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script src="flutter_bootstrap.js" async></script>
+  <script>
+    (function () {
+      function hideLoader() {
+        var el = document.getElementById('st-loader');
+        if (!el) return;
+        el.classList.add('st-hidden');
+        setTimeout(function () { el.remove(); }, 400);
+      }
+      window.addEventListener('flutter-first-frame', hideLoader);
+      // Rede de segurança: nunca deixar o loader preso no ecrã.
+      setTimeout(hideLoader, 30000);
+    })();
+  </script>
+</body>
+</html>

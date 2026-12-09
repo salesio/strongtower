@@ -1,0 +1,35 @@
+{
+    "name": "Strong Tower Real Estate",
+    "short_name": "Strong Tower",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#F8F6F2",
+    "theme_color": "#1E2321",
+    "description": "Imóveis para compra e arrendamento em Maputo — Strong Tower Real Estate.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
